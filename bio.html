@@ -282,28 +282,6 @@
       padding: 10px 6px;
     }
 
-    .nav-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(246, 196, 83, 0.55);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--gold);
-      font-size: 1.35rem;
-      line-height: 1;
-      cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
-    }
-
-    .nav-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
     .book-title {
       color: var(--gold);
       font-size: 0.95rem;
@@ -364,11 +342,6 @@
       z-index: 1;
     }
 
-    #flipbook .text-page.end-page {
-      position: relative;
-      z-index: 10;
-    }
-
     #flipbook .page {
       overflow: hidden;
       color: var(--ink);
@@ -382,25 +355,33 @@
     }
 
     #flipbook .page.even {
-      background: linear-gradient(90deg, #f1e7cd 0%, #f7f1e3 16%, #f8f2e4 62%, #f3ecd8 100%);
+      background: linear-gradient(90deg, #f2d585 0%, #f9edc4 16%, #fcf3d8 62%, #f6e4a9 100%);
     }
 
     #flipbook .page.odd {
-      background: linear-gradient(270deg, #f1e7cd 0%, #f7f1e3 16%, #f8f2e4 62%, #f3ecd8 100%);
+      background: linear-gradient(270deg, #f2d585 0%, #f9edc4 16%, #fcf3d8 62%, #f6e4a9 100%);
     }
 
-    #flipbook .page.odd::before,
-    #flipbook .page.even::after {
+    #flipbook .text-page.odd::before,
+    #flipbook .text-page.even::after {
       position: absolute;
       content: "";
       top: 0;
       bottom: 0;
       width: 44px;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent);
+      height: 100%;
+      background: linear-gradient(90deg,
+          rgba(74, 18, 22, 0.35) 0%,
+          rgba(74, 18, 22, 0.12) 55%,
+          rgba(74, 18, 22, 0) 100%);
       pointer-events: none;
     }
 
-    #flipbook .page.even::after {
+    #flipbook .text-page.odd::before {
+      left: 0;
+    }
+
+    #flipbook .text-page.even::after {
       right: 0;
       transform: scaleX(-1);
     }
@@ -421,6 +402,14 @@
     #flipbook .hard.back-cover {
       background:
         linear-gradient(140deg, #3f0d11 0%, #5d1619 55%, #3f0d11 100%);
+    }
+
+    /* hard pages are measured by their content box; remove padding so the
+       rigid "The End" page keeps the full 420x600 size of its spread mate */
+    #flipbook .hard.text-page {
+      width: 420px;
+      height: 600px;
+      padding: 0;
     }
 
     .cover-inner {
@@ -475,6 +464,16 @@
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: #D4AF37;
+    }
+
+    .cover-sub a {
+      color: #D4AF37;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .cover-sub a:hover {
+      color: #fff;
     }
 
     .back-cover .cover-inner {
@@ -543,48 +542,103 @@
     .img-page {
       position: relative;
       height: 100%;
-      display: grid;
-      place-items: center;
       overflow: hidden;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
     }
 
-    .img-page-bg {
+    #flipbook .img-page .gradient {
       position: absolute;
-      inset: 0;
-      width: 100%;
+      z-index: 1;
+      top: 0;
       height: 100%;
-      object-fit: cover;
-    }
-
-    .img-page::before {
-      position: absolute;
-      content: "";
-      inset: 0;
-      background: rgba(212, 175, 55, 0.05);
+      width: 100%;
       pointer-events: none;
     }
 
+    #flipbook .img-page.even .gradient {
+      right: 0;
+      background: linear-gradient(90deg,
+          rgba(74, 18, 22, 0) 72%,
+          rgba(74, 18, 22, 0.18) 88%,
+          rgba(74, 18, 22, 0.42) 100%);
+    }
+
+    #flipbook .img-page.odd .gradient {
+      left: 0;
+      background: linear-gradient(270deg,
+          rgba(74, 18, 22, 0) 72%,
+          rgba(74, 18, 22, 0.18) 88%,
+          rgba(74, 18, 22, 0.42) 100%);
+    }
+
     .img-page-copy {
-      position: relative;
+      position: absolute;
       z-index: 2;
-      padding: 0 34px;
+      top: 50%;
+      left: 50%;
+      max-width: 84%;
+      padding: 14px 20px;
       text-align: center;
-      color: var(--ink);
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+      color: #fff5e0;
+      background: rgba(35, 12, 8, 0.52);
+      border: 1px solid rgba(246, 196, 83, 0.4);
+      border-radius: 14px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+      transform: translate(-50%, -50%);
+      display: none;
     }
 
     .img-page-copy h3 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.9rem;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: #fff8ea;
     }
 
     .img-page-copy p {
       max-width: 280px;
-      margin: 10px auto 0;
+      margin: 7px auto 0;
       font-family: Inter, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       line-height: 1.55;
+      color: #ffe3b3;
+    }
+
+    .book-frame .img-tip {
+      position: absolute;
+      z-index: 9999;
+      top: 0;
+      left: calc(50% + 420px * var(--fs) + 24px);
+      width: min(220px, 20vw);
+      padding: 10px 14px;
+      text-align: center;
+      color: #fff5e0;
+      background: rgba(35, 12, 8, 0.92);
+      border: 1px solid rgba(246, 196, 83, 0.55);
+      border-radius: 12px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      display: none;
+    }
+
+    .img-tip h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: #fff8ea;
+    }
+
+    .img-tip p {
+      margin: 4px 0 0;
+      font-family: Inter, sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #ffe3b3;
     }
 
     .page-number {
@@ -596,11 +650,8 @@
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.06em;
-      color: rgba(23, 33, 43, 0.55);
-    }
-
-    .img-page .page-number {
-      color: rgba(23, 33, 43, 0.55);
+      color: rgba(255, 245, 224, 0.8);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     }
 
     /* ---- slider bar ---- */
@@ -682,6 +733,10 @@
 
       .molecule-card {
         min-height: 320px;
+      }
+
+      .book-frame .img-tip {
+        display: none;
       }
     }
 
@@ -782,9 +837,7 @@
 
       <div class="book-zone">
         <div class="book-toolbar">
-          <button class="nav-btn" id="prevBtn" title="Previous page" aria-label="Previous page">&#8249;</button>
           <span class="book-title">Biomolecules in Chemistry</span>
-          <button class="nav-btn" id="nextBtn" title="Next page" aria-label="Next page">&#8250;</button>
         </div>
 
         <div class="book-frame">
@@ -800,7 +853,7 @@
                 </div>
               </div>
 
-              <div class="text-page title-page" id="pageTitle">
+              <div class="hard text-page title-page" id="pageTitle">
                 <span class="tp-brand">WISDOMYSTERY</span>
                 <h2 class="tp-title">Biomolecules<br>in Chemistry</h2>
                 <div class="tp-rule"></div>
@@ -809,7 +862,7 @@
                 <span class="page-number">2</span>
               </div>
 
-              <div class="text-page end-page" id="pageEnd">
+              <div class="hard text-page end-page" id="pageEnd">
                 <span class="tp-brand">WISDOMYSTERY</span>
                 <h2 class="tp-title">The End</h2>
                 <p class="tp-sub">
@@ -824,12 +877,18 @@
                   <span class="cover-brand">THE END</span>
                   <div class="cover-rule"></div>
                   <p class="cover-sub">Keep exploring</p>
+                  <p class="cover-sub">Made by <a href="https://linkedin.com/in/yukanthan067" target="_blank" rel="noopener noreferrer">Yukanthan</a></p>
                 </div>
               </div>
 
             </div>
 
             <div class="book-shadow"></div>
+          </div>
+
+          <div class="img-tip" id="imgTip">
+            <h3></h3>
+            <p></p>
           </div>
         </div>
 
@@ -842,8 +901,8 @@
       </div>
 
       <p class="book-hint">
-        Open the book with the cover or the next button, turn pages with the
-        arrow keys, and let the back cover close it at the end.
+        Click the cover to open the book, drag a page corner or use the arrow
+        keys to turn, drag the slider to jump, and hover a page for its caption.
       </p>
     </section>
   </main>
@@ -867,73 +926,73 @@
 
     var pageImages = [
       {
-        src: "images/img_electromericeffect110.png",
+        src: "images/biomolecules-screenshot.png",
         title: "Biomolecules",
         subtitle: "The chemical foundation of life",
         color: "#0f766e"
       },
       {
-        src: "images/img_electromericeffect110.png",
+        src: "images/biomolecules-screenshot.png",
         title: "Elements of Life",
         subtitle: "Carbon, hydrogen, oxygen, nitrogen, phosphorus and sulfur",
         color: "#0369a1"
       },
       {
-        src: "images/biomolecules-03.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Carbohydrates",
         subtitle: "Immediate energy and structural support",
         color: "#b45309"
       },
       {
-        src: "images/biomolecules-04.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Monosaccharides",
         subtitle: "Glucose and other simple sugars",
         color: "#c2410c"
       },
       {
-        src: "images/biomolecules-05.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Lipids",
         subtitle: "Energy storage, membranes and signaling",
         color: "#7c3aed"
       },
       {
-        src: "images/biomolecules-06.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Phospholipids",
         subtitle: "The basis of cellular membranes",
         color: "#4338ca"
       },
       {
-        src: "images/biomolecules-07.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Proteins",
         subtitle: "Structure, transport, defense and movement",
         color: "#be123c"
       },
       {
-        src: "images/biomolecules-08.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Amino Acids",
         subtitle: "Monomers joined by peptide bonds",
         color: "#9f1239"
       },
       {
-        src: "images/biomolecules-09.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Enzymes",
         subtitle: "Biological catalysts that accelerate reactions",
         color: "#047857"
       },
       {
-        src: "images/biomolecules-10.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Nucleic Acids",
         subtitle: "DNA and RNA store and express information",
         color: "#1d4ed8"
       },
       {
-        src: "images/biomolecules-11.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Nucleotides",
         subtitle: "Sugar, phosphate and nitrogenous base",
         color: "#6d28d9"
       },
       {
-        src: "images/biomolecules-12.jpg",
+        src: "images/biomolecules-screenshot.png",
         title: "Chemistry of Life",
         subtitle: "Structure determines biological function",
         color: "#0f766e"
@@ -954,20 +1013,17 @@
       var $pageSlider = $("#pageSlider");
 
       // Build the twelve image pages and place them between title and end pages.
+      // Magazine style: the photo covers the full page, with a soft spine
+      // gradient. If a photo is missing, the warm yellow placeholder shows.
       var imagePages = pageImages.map(function (info, i) {
         return (
-          '<div class="img-page" style="background-color:#f6ecd8;background-image:linear-gradient(150deg, ' +
-          info.color +
-          '66 0%, ' +
-          info.color +
-          '26 38%, ' +
-          info.color +
-          '0f 65%, rgba(246,236,216,0) 100%)">' +
-          '<img class="img-page-bg" src="' +
+          '<div class="img-page" style="background-color:#f9edc4;' +
+          'background-image:url(&quot;' +
           escapeHtml(info.src) +
-          '" alt="' +
-          escapeHtml(info.title) +
-          '" onerror="this.remove()">' +
+          '&quot;),linear-gradient(90deg, ' +
+          '#f2d585 0%, #f9edc4 16%, #fcf3d8 62%, #f6e4a9 100%);' +
+          'background-size:100% 100%,auto;">' +
+          '<div class="gradient"></div>' +
           '<div class="img-page-copy">' +
           "<h3>" +
           escapeHtml(info.title) +
@@ -1003,9 +1059,6 @@
         }
 
         $pageSlider.attr("max", total).val(current);
-
-        $("#prevBtn").prop("disabled", current <= 1);
-        $("#nextBtn").prop("disabled", current >= total);
       }
 
       function sync() {
@@ -1024,9 +1077,6 @@
         when: {
           turned: function (event, page) {
             sync();
-            if (page === 1) {
-              $(this).turn("peel", "r");
-            }
           },
           start: sync,
           first: sync,
@@ -1038,20 +1088,30 @@
         $book.turn("page", Number(this.value));
       });
 
-      $("#prevBtn").on("click", function () {
-        $book.turn("previous");
-      });
-
-      $("#nextBtn").on("click", function () {
-        $book.turn("next");
-      });
-
       $(document).on("keydown", function (event) {
         var tag = event.target && event.target.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
         if (event.keyCode === 37) $book.turn("previous");
         else if (event.keyCode === 39) $book.turn("next");
       });
+
+      var $imgTip = $("#imgTip");
+      var tipTimer = null;
+
+      $("#flipbook")
+        .on("mouseenter", ".img-page", function () {
+          var $copy = $(this).find(".img-page-copy");
+          $imgTip.find("h3").text($copy.find("h3").text());
+          $imgTip.find("p").text($copy.find("p").text());
+          clearTimeout(tipTimer);
+          tipTimer = setTimeout(function () {
+            $imgTip.show();
+          }, 1500);
+        })
+        .on("mouseleave", ".img-page", function () {
+          clearTimeout(tipTimer);
+          $imgTip.hide();
+        });
 
       sync();
     });
